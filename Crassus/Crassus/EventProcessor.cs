@@ -555,6 +555,12 @@ namespace Crassus.Crassus
         // For any given path, see if it can be renamed, recursing up to the root
         {
             string dirPart = Path.GetDirectoryName(filePath);
+
+            if (string.IsNullOrEmpty(dirPart))
+            {
+                return string.Empty;
+            }
+
             if (dirPart.Length > 3)
             {
                 if (!immutableDirParts.Contains(dirPart))
